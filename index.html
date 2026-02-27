@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>InJoy</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="card">
+    <h2>InJoy</h2>
+
+    <p class="question">
+        What is that one thing which comes to your mind when you see a cat?
+    </p>
+
+    <input type="text" id="answerInput" placeholder="Wanna say!" class="answer">
+
+    <!-- NEW Submit Button -->
+    <button id="answerSubmit" class="submit">Submit</button>
+
+    <button id="exitBtn" class="exit">Exit</button>
+</div>
+
+<!-- Popup Form -->
+<div id="popup" class="popup">
+    <div class="popup-content">
+        <h3>Before you exit</h3>
+
+        <label>What should I call you?</label>
+        <input type="text" placeholder="Name">
+
+        <label>Your email address please!</label>
+        <input type="email" placeholder="example@gmail.com">
+
+        <button id="submitDetails">Submit</button>
+    </div>
+</div>
+
+<script>
+const answerSubmit = document.getElementById("answerSubmit");
+const exitBtn = document.getElementById("exitBtn");
+const popup = document.getElementById("popup");
+
+answerSubmit.onclick = () => {
+    const answer = document.getElementById("answerInput").value;
+    if(answer.trim() === ""){
+        alert("Please write something first!");
+    } else {
+        alert("Your answer submitted!");
+    }
+};
+
+exitBtn.onclick = () => popup.style.display = "flex";
+
+document.getElementById("submitDetails").onclick = () => {
+    alert("Details submitted! Now you can exit.");
+    popup.style.display = "none";
+};
+</script>
+
+</body>
+</html>
